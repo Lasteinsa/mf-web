@@ -10,11 +10,8 @@ function CommunityCard({ card }: { card: CommunityCardSpec }) {
     <Link to={card.to} className="block group">
       <Surface variant="tactile" interactive className="h-full p-card flex flex-col justify-between gap-6">
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
-              <Icon name={card.icon} size="md" />
-            </div>
-            <Text variant="meta">IDX.{card.code}</Text>
+          <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
+            <Icon name={card.icon} size="md" />
           </div>
           <Text as="h3" variant="card-title">
             {t(card.titleKey)}
@@ -40,14 +37,11 @@ export function CommunityCta() {
 
   return (
     <section className="space-y-6">
-      <SectionHeader kicker="02 // COMMUNITY" code="OPEN ECOSYSTEM" />
+      <SectionHeader title={t('community_cta.title')} />
 
-      <div className="space-y-2 max-w-2xl">
-        <Text as="h2" variant="page-title">
-          {t('community_cta.title')}
-        </Text>
-        <Text variant="body">{t('community_cta.description')}</Text>
-      </div>
+      <Text variant="body" className="max-w-2xl">
+        {t('community_cta.description')}
+      </Text>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-grid">
         {COMMUNITY_CARDS.map((card) => (

@@ -30,10 +30,10 @@ function SupporterCard({ supporter }: { supporter: Supporter }) {
   )
 }
 
-function SupporterSection({ kicker, items }: { kicker: string; items: Supporter[] }) {
+function SupporterSection({ title, items }: { title: string; items: Supporter[] }) {
   return (
     <div className="space-y-4">
-      <SectionHeader kicker={kicker} code={`${items.length} BACKERS`} />
+      <SectionHeader title={title} meta={`${items.length}`} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid">
         {items.map((supporter, index) => (
           <SupporterCard key={`${supporter.name}-${supporter.date}-${index}`} supporter={supporter} />
@@ -51,8 +51,6 @@ export default function SupportersPage() {
     <section className="space-y-section">
       <div className="space-y-2">
         <PageHeader
-          kicker="COMMUNITY // BACKERS"
-          code={`${allTime.length} TOTAL`}
           title={t('supporters.title')}
           subtitle={t('supporters.description')}
         />
@@ -61,8 +59,8 @@ export default function SupportersPage() {
         </Text>
       </div>
 
-      <SupporterSection kicker={t('supporters.last_30_days')} items={recent} />
-      <SupporterSection kicker={t('supporters.all_time')} items={allTime} />
+      <SupporterSection title={t('supporters.last_30_days')} items={recent} />
+      <SupporterSection title={t('supporters.all_time')} items={allTime} />
     </section>
   )
 }

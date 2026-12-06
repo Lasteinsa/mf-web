@@ -64,7 +64,7 @@ function NumberedBlock({ items }: { items: NumberedItem[] }) {
         const inner = (
           <div className="space-y-1.5">
             <Text as="h3" variant="card-title" className="text-lg sm:text-xl">
-              <span className="font-mono text-accent mr-2">0{item.index}.</span>
+              <span className="font-mono text-accent mr-2">{item.index}.</span>
               {t(item.titleKey)}
             </Text>
             <Text variant="body">{t(item.descKey)}</Text>
@@ -163,7 +163,7 @@ function GuidePager({ doc }: { doc: GuideDoc }) {
               <span>{t('common.previous')}</span>
             </div>
             <div className="font-heading text-base font-bold uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
-              {prev.code} · {t(prev.titleKey)}
+              {prev.order}. {t(prev.titleKey)}
             </div>
           </Surface>
         </Link>
@@ -179,7 +179,7 @@ function GuidePager({ doc }: { doc: GuideDoc }) {
               <Icon name="arrow-right" size="xs" />
             </div>
             <div className="font-heading text-base font-bold uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
-              {next.code} · {t(next.titleKey)}
+              {next.order}. {t(next.titleKey)}
             </div>
           </Surface>
         </Link>
@@ -201,7 +201,7 @@ export function GuideArticle({ doc }: { doc: GuideDoc }) {
         <span>{t('common.back_to_guide')}</span>
       </Link>
 
-      <PageHeader kicker={`GUIDE // CHAPTER ${doc.code}`} code={`DOC.${doc.code}`} title={t(doc.titleKey)} />
+      <PageHeader eyebrow={t('navbar.guide')} meta={`${doc.order} / ${GUIDE_DOCS.length}`} title={t(doc.titleKey)} />
 
       <div className="space-y-6">
         {doc.blocks.map((block, index) => (

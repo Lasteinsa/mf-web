@@ -30,10 +30,10 @@ function ContributorCard({ contributor }: { contributor: Contributor }) {
   )
 }
 
-function ContributorGroup({ kicker, items }: { kicker: string; items: Contributor[] }) {
+function ContributorGroup({ title, items }: { title: string; items: Contributor[] }) {
   return (
     <div className="space-y-4">
-      <SectionHeader kicker={kicker} code={`${items.length} MEMBER${items.length === 1 ? '' : 'S'}`} />
+      <SectionHeader title={title} meta={`${items.length}`} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid">
         {items.map((contributor, index) => (
           <ContributorCard key={`${contributor.name}-${index}`} contributor={contributor} />
@@ -51,8 +51,6 @@ export default function ContributorsPage() {
     <section className="space-y-section">
       <div className="space-y-2">
         <PageHeader
-          kicker="COMMUNITY // BUILDERS"
-          code="CREDITS"
           title={t('contributors.title')}
           subtitle={t('contributors.description')}
         />
@@ -61,11 +59,11 @@ export default function ContributorsPage() {
         </Text>
       </div>
 
-      <ContributorGroup kicker={t('contributors.developers')} items={developers} />
-      <ContributorGroup kicker={t('contributors.testers')} items={testers} />
+      <ContributorGroup title={t('contributors.developers')} items={developers} />
+      <ContributorGroup title={t('contributors.testers')} items={testers} />
 
       <div className="space-y-4">
-        <SectionHeader kicker={t('contributors.closed_testers')} code="EARLY RELEASE" />
+        <SectionHeader title={t('contributors.closed_testers')} />
         <Surface variant="tactile" className="p-card flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="flex size-12 shrink-0 items-center justify-center rounded-tile border border-rule bg-surface-subtle text-accent">
             <Icon name="users" size="lg" />

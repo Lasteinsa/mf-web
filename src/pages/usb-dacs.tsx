@@ -21,7 +21,7 @@ function DacBrandSection({ group }: { group: UsbDacGroup }) {
   const count = group.items.length
   return (
     <div className="space-y-4">
-      <SectionHeader kicker={group.brand} code={`${count} MODEL${count === 1 ? '' : 'S'}`} />
+      <SectionHeader title={group.brand} meta={`${count} ${count === 1 ? 'model' : 'models'}`} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid">
         {group.items.map((dac) => (
           <DacRow key={`${dac.brand}-${dac.type}`} dac={dac} />
@@ -41,8 +41,8 @@ export default function UsbDacsPage() {
   return (
     <section className="space-y-section">
       <PageHeader
-        kicker="HARDWARE // COMPATIBILITY"
-        code={t('usb_dacs.count_label', { count: matches.length })}
+        eyebrow={t('navbar.usb_dacs')}
+        meta={t('usb_dacs.count_label', { count: matches.length })}
         title={t('usb_dacs.title')}
         subtitle={t('usb_dacs.description')}
       />
@@ -57,8 +57,7 @@ export default function UsbDacsPage() {
       </div>
 
       {groups.length === 0 ? (
-        <Surface variant="panel" className="p-card text-center space-y-2">
-          <Text variant="meta" as="div">QUERY // 0 MATCHES</Text>
+        <Surface variant="panel" className="p-card text-center">
           <Text variant="body">{t('usb_dacs.no_results', { query })}</Text>
         </Surface>
       ) : (

@@ -13,7 +13,7 @@ export interface DonationLinkItem {
   labelKey: string
   footerLabelKey: string
   url: string
-  code: string
+  region: string
 }
 
 export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
@@ -36,13 +36,13 @@ export const DONATION_LINKS: DonationLinkItem[] = [
     labelKey: 'donate.links.trakteer',
     footerLabelKey: 'footer.donate_btn',
     url: 'https://trakteer.id/hibikase',
-    code: 'ID // TRAKTEER',
+    region: 'Indonesia',
   },
   {
     key: 'kofi',
     labelKey: 'donate.links.kofi',
     footerLabelKey: 'footer.kofi_btn',
     url: 'https://ko-fi.com/hibikase',
-    code: 'GLOBAL // KO-FI',
+    region: 'International',
   },
 ]

@@ -14,7 +14,7 @@ function DonationOptionCard({ item }: { item: DonationLinkItem }) {
           </div>
           <div className="space-y-0.5">
             <Text variant="meta" as="div">
-              {item.code}
+              {item.region}
             </Text>
             <Text as="h2" variant="card-title" className="group-hover:text-accent transition-colors">
               {t(item.labelKey)}
@@ -37,12 +37,7 @@ export default function DonatePage() {
 
   return (
     <section className="max-w-3xl space-y-section">
-      <PageHeader
-        kicker="SUPPORT // CONTRIBUTION"
-        code="100% FREE"
-        title={t('donate.title')}
-        subtitle={t('donate.subtitle')}
-      />
+      <PageHeader title={t('donate.title')} subtitle={t('donate.subtitle')} />
 
       <div className="grid grid-cols-1 gap-grid">
         {DONATION_LINKS.map((item) => (

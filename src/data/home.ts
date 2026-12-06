@@ -10,14 +10,14 @@ export interface HeroActionItem {
 }
 
 export interface FeatureSpecItem {
-  code: string
+  id: string
   titleKey: string
   descKey: string
   icon: IconName
 }
 
 export interface CommunityCardSpec {
-  code: string
+  id: string
   to: string
   titleKey: string
   descKey: string
@@ -43,17 +43,17 @@ export const HERO_ACTIONS: HeroActionItem[] = [
 ]
 
 export const FEATURE_SPECS: FeatureSpecItem[] = [
-  { code: '01', titleKey: 'features.f1_title', descKey: 'features.f1_desc', icon: 'headphones' },
-  { code: '02', titleKey: 'features.f2_title', descKey: 'features.f2_desc', icon: 'radio' },
-  { code: '03', titleKey: 'features.f3_title', descKey: 'features.f3_desc', icon: 'soundwave' },
-  { code: '04', titleKey: 'features.f4_title', descKey: 'features.f4_desc', icon: 'lyrics' },
-  { code: '05', titleKey: 'features.f5_title', descKey: 'features.f5_desc', icon: 'palette' },
-  { code: '06', titleKey: 'features.f6_title', descKey: 'features.f6_desc', icon: 'shield' },
+  { id: 'audio-engine', titleKey: 'features.f1_title', descKey: 'features.f1_desc', icon: 'headphones' },
+  { id: 'mflink', titleKey: 'features.f2_title', descKey: 'features.f2_desc', icon: 'radio' },
+  { id: 'audiolab', titleKey: 'features.f3_title', descKey: 'features.f3_desc', icon: 'soundwave' },
+  { id: 'lyrics', titleKey: 'features.f4_title', descKey: 'features.f4_desc', icon: 'lyrics' },
+  { id: 'themes', titleKey: 'features.f5_title', descKey: 'features.f5_desc', icon: 'palette' },
+  { id: 'library', titleKey: 'features.f6_title', descKey: 'features.f6_desc', icon: 'shield' },
 ]
 
 export const COMMUNITY_CARDS: CommunityCardSpec[] = [
   {
-    code: '01',
+    id: 'supporters',
     to: '/supporters',
     titleKey: 'community_cta.supporters_title',
     descKey: 'community_cta.supporters_desc',
@@ -61,7 +61,7 @@ export const COMMUNITY_CARDS: CommunityCardSpec[] = [
     icon: 'heart',
   },
   {
-    code: '02',
+    id: 'contributors',
     to: '/contributors',
     titleKey: 'community_cta.contributors_title',
     descKey: 'community_cta.contributors_desc',

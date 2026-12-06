@@ -9,7 +9,7 @@ export function RouteFallback() {
   return (
     <div role="status" aria-live="polite" className="loader-reveal space-y-8 py-8">
       <div className="space-y-3">
-        <SectionHeader kicker={t('common.loading_kicker')} code={`${t('common.loading_prefix')} ${pathname}`} />
+        <SectionHeader title={t('common.loading')} meta={pathname} />
         <div className="h-0.5 w-full bg-rule overflow-hidden">
           <div className="h-full w-1/3 bg-accent loader-bar" />
         </div>
@@ -40,11 +40,12 @@ export function RouteErrorFallback({ path, onRetry }: { path: string; onRetry: (
 
   return (
     <div role="alert" className="space-y-6 py-8">
-      <SectionHeader kicker={t('common.error_kicker')} code={path} />
-
       <Surface variant="tactile" className="p-card space-y-4">
         <Text variant="card-title">{t('common.error_title')}</Text>
         <Text variant="body">{t('common.error_desc')}</Text>
+        <Text variant="meta" as="div">
+          {path}
+        </Text>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Button variant="primary" onClick={onRetry}>

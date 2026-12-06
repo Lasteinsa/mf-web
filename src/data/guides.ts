@@ -25,7 +25,7 @@ export type GuideBlock =
 
 export interface GuideDoc {
   slug: string
-  code: string
+  order: number
   icon: IconName
   titleKey: string
   summaryKey: string
@@ -42,7 +42,7 @@ function rangeKeys(prefix: string, count: number): KeyedItem[] {
 export const GUIDE_DOCS: GuideDoc[] = [
   {
     slug: 'getting-started',
-    code: '01',
+    order: 1,
     icon: 'book',
     titleKey: 'guide.sections.getting_started',
     summaryKey: 'guide.s1.desc',
@@ -53,7 +53,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'customization',
-    code: '02',
+    order: 2,
     icon: 'palette',
     titleKey: 'guide.sections.customization',
     summaryKey: 'guide.s2.desc',
@@ -64,7 +64,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'library-management',
-    code: '03',
+    order: 3,
     icon: 'folder',
     titleKey: 'guide.sections.library_management',
     summaryKey: 'guide.s4.desc1',
@@ -77,7 +77,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'playback',
-    code: '04',
+    order: 4,
     icon: 'play',
     titleKey: 'guide.sections.playback',
     summaryKey: 'guide.s6.desc1',
@@ -88,7 +88,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'audio-engine',
-    code: '05',
+    order: 5,
     icon: 'sliders',
     titleKey: 'guide.sections.audio_engine',
     summaryKey: 'guide.s3.desc1',
@@ -105,7 +105,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'lyrics',
-    code: '06',
+    order: 6,
     icon: 'lyrics',
     titleKey: 'guide.sections.lyrics_setup',
     summaryKey: 'guide.s5.desc1',
@@ -146,7 +146,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'plugins',
-    code: '07',
+    order: 7,
     icon: 'plugins',
     titleKey: 'guide.sections.plugins',
     summaryKey: 'guide.s7.desc1',
@@ -172,7 +172,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'smart-audio-ai',
-    code: '08',
+    order: 8,
     icon: 'sparkles',
     titleKey: 'guide.sections.smart_audio_ai',
     summaryKey: 'guide.s8.desc1',
@@ -190,7 +190,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'mflink',
-    code: '09',
+    order: 9,
     icon: 'radio',
     titleKey: 'guide.sections.mflink',
     summaryKey: 'guide.s9.desc1',
@@ -210,7 +210,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
   },
   {
     slug: 'audiolab',
-    code: '10',
+    order: 10,
     icon: 'soundwave',
     titleKey: 'guide.sections.audiolab',
     summaryKey: 'guide.s10.desc1',

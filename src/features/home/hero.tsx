@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ActionLink, Badge, Icon, PageHeader, Surface, Text } from '@/components/ui'
 import { HERO_ACTIONS } from '@/data/home'
-import { SITE_META } from '@/data/site'
 
 function HeroActionRow() {
   const { t } = useTranslation()
@@ -42,12 +41,7 @@ function GuideSpotlightCard() {
             <Icon name="book" size="md" />
           </div>
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Text variant="kicker">DOCS // 10 CHAPTERS</Text>
-              <Badge variant="status" tone="positive">
-                GUIDE
-              </Badge>
-            </div>
+            <Text variant="kicker">{t('navbar.guide')}</Text>
             <Text as="h2" variant="card-title">
               {t('hero.guide_prompt')}
             </Text>
@@ -73,8 +67,7 @@ export function Hero() {
       <div className="space-y-5">
         <PageHeader
           variant="display"
-          kicker="00 // AUDIO PLAYER"
-          code={SITE_META.statusLabel}
+          eyebrow={t('hero.badge')}
           title={
             <>
               {t('hero.title_1')} <span className="text-accent">{t('hero.title_2')}</span>

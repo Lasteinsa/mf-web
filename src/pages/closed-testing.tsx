@@ -13,7 +13,7 @@ function TestingStepCard({ step }: { step: ClosedTestingStepSpec }) {
           <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
             <Icon name={step.icon} size="md" />
           </div>
-          <Badge variant="outline">STEP {step.code}</Badge>
+          <Badge variant="outline">Step {step.step}</Badge>
         </div>
 
         <Text as="h2" variant="card-title">
@@ -39,16 +39,11 @@ export default function ClosedTestingPage() {
 
   return (
     <section className="space-y-section">
-      <PageHeader
-        kicker="RELEASE // EARLY ACCESS"
-        code="03 STEPS"
-        title={t('closed_testing.title')}
-        subtitle={t('closed_testing.subtitle')}
-      />
+      <PageHeader title={t('closed_testing.title')} subtitle={t('closed_testing.subtitle')} />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-grid">
         {CLOSED_TESTING_STEPS.map((step) => (
-          <TestingStepCard key={step.code} step={step} />
+          <TestingStepCard key={step.step} step={step} />
         ))}
       </div>
 

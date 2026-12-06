@@ -9,15 +9,14 @@ export default function NotFoundPage() {
   return (
     <section className="max-w-2xl space-y-section">
       <PageHeader
-        kicker={t('common.not_found_kicker')}
-        code="ERR // 404"
+        eyebrow="404"
         title={t('common.not_found_title')}
         subtitle={t('common.not_found_desc')}
       />
 
       <Surface variant="tactile" className="p-card space-y-4">
         <Text variant="meta" as="div">
-          PATH // {pathname}
+          {pathname}
         </Text>
         <div className="flex flex-wrap gap-3">
           <ActionLink href="/" variant="primary">

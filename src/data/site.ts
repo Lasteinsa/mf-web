@@ -24,18 +24,7 @@ export const EXTERNAL_LINKS: ExternalLinks = {
 
 export const SITE_META = {
   brand: 'MELLIFLUOUS',
-  statusLabel: 'ANDROID',
   parentSiteUrl: 'https://lasteinsa.my.id',
   parentBrand: 'LASTEINSA',
   hiddenFooterPaths: ['/donate', '/privacy'] as readonly string[],
-  fallbackWatermark: '404',
 } as const
-
-export function resolveRouteWatermark(pathname: string): string {
-  if (pathname === '/') return '01'
-  if (pathname === '/guide' || pathname.startsWith('/guide/')) return '02'
-  if (pathname === '/usb-dacs') return '03'
-  if (pathname === '/supporters' || pathname === '/contributors') return '04'
-  if (['/support', '/donate', '/closed-testing', '/privacy'].includes(pathname)) return '05'
-  return SITE_META.fallbackWatermark
-}

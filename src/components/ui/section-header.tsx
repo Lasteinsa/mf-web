@@ -1,16 +1,16 @@
 import { Text } from './text'
 
 export interface SectionHeaderProps {
-  kicker: string
-  code: string
+  title: string
+  meta?: string
 }
 
-export function SectionHeader({ kicker, code }: SectionHeaderProps) {
+export function SectionHeader({ title, meta }: SectionHeaderProps) {
   return (
     <div className="flex items-center gap-3">
-      <Text variant="kicker">{kicker}</Text>
+      <Text variant="kicker">{title}</Text>
       <span className="flex-1 h-px bg-rule" aria-hidden="true" />
-      <Text variant="meta">{code}</Text>
+      {meta && <Text variant="meta">{meta}</Text>}
     </div>
   )
 }

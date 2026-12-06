@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ActionLink, Icon, SectionHeader, Surface, Text } from '@/components/ui'
+import { ActionLink, Icon, Surface, Text } from '@/components/ui'
 import { DONATION_LINKS, FOOTER_NAV_ITEMS } from '@/data/navigation'
 import { SITE_META } from '@/data/site'
 
@@ -9,8 +9,6 @@ function DonationBanner() {
 
   return (
     <Surface variant="tactile" className="p-card space-y-5">
-      <SectionHeader kicker="SUPPORT // OPEN DEVELOPMENT" code="FREE · ZERO ADS" />
-
       <div className="space-y-2 max-w-2xl">
         <Text variant="card-title">{t('footer.title')}</Text>
         <Text variant="body">{t('footer.description')}</Text>

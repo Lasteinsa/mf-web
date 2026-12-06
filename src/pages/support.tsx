@@ -8,11 +8,8 @@ function SupportChannelCard({ channel }: { channel: SupportChannelSpec }) {
   return (
     <Surface variant="tile" className="p-card flex flex-col justify-between gap-5">
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
-            <Icon name={channel.icon} size="md" />
-          </div>
-          <Text variant="meta">{channel.code}</Text>
+        <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
+          <Icon name={channel.icon} size="md" />
         </div>
         <Text as="h2" variant="card-title">
           {t(channel.labelKey)}
@@ -38,12 +35,7 @@ export default function SupportPage() {
 
   return (
     <section className="max-w-3xl space-y-section">
-      <PageHeader
-        kicker="SUPPORT // CHANNELS"
-        code="HELP DESK"
-        title={t('support.title')}
-        subtitle={t('support.subtitle')}
-      />
+      <PageHeader title={t('support.title')} subtitle={t('support.subtitle')} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-grid">
         {SUPPORT_CHANNELS.map((channel) => (

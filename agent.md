@@ -22,7 +22,7 @@
 - **Strict `kebab-case`** across all files and directories under `src/`.
 - **Root alias `@/*`** (`src/*`) for all internal imports; avoid deep `../../` traversals outside `src/repositories/public-data.ts`.
 - **Strict Data vs. UI Separation**:
-  - `src/data/`: Pure serializable manifests (`site.ts`, `navigation.ts`, `home.ts`, `guides.ts`, `pages.ts`) — zero JSX, zero React runtime imports.
+  - `src/data/`: Pure serializable manifests (`site.ts`, `navigation.ts`, `home.ts`, `guides.ts`, `pages.ts`) with zero JSX and zero React runtime imports.
   - `src/constants/`: Technical tokens only (`icons.ts`, `motion.ts`).
   - `src/pages/*` & `src/features/*`: Composition and presentation only, reading copy via `react-i18next` (`en.json` / `id.json`) and structured manifests from `@/data/*`.
 - **Data-Driven Guides**: All documentation chapters live declaratively in `src/data/guides.ts` and render through `src/features/guide/guide-article.tsx` + `/guide/:slug`. Never duplicate hand-coded per-chapter page files.
@@ -33,6 +33,7 @@
 - **Warm Paper + Tactical Dual Theme**:
   - Semantic tokens live exclusively in `src/index.css` (`@theme` and `:root[data-theme="tactical"]`), managed by `src/lib/theme.ts` (`mf-web:theme`) + `useTheme`, with synchronous anti-FOUC initialization in `index.html` and `document.startViewTransition` + `flushSync` crossfades (with scoped `[data-theme-transitioning]` fallback).
   - Never hardcode raw Tailwind palette colors (`slate-*`, `blue-*`, `emerald-*`, `orange-*`) in UI components or pages; compose from canonical primitives in `src/components/ui/`.
+  - **No AI UI/Copy Templating**: Never ship em-dashes, decorative slash kickers (`00 // ...`, `GUIDE // ...`), invented serial codes (`MOD.01`, `DOC.01`, `IDX.01`, `CLAUSE.01`), faux-terminal chrome (`BOOT`, `MOUNT //`, `FETCH //`), oversized decorative background route numbers, or cliché marketing copy. Use plain, direct labels.
 - **Offline Fonts & Icons**:
   - Self-hosted `@fontsource-variable/oswald` and `@fontsource-variable/outfit` (no external Google Fonts fetches).
   - Build-time offline Solar `bold-duotone` icons via `@iconify/tailwind4` + `@iconify-json/solar`, registered exclusively in `src/constants/icons.ts` and rendered via `<Icon name="..." />`.

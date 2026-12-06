@@ -2,14 +2,14 @@ import type { IconName } from '@/constants/icons'
 import { EXTERNAL_LINKS } from '@/data/site'
 
 export interface PrivacySectionSpec {
-  code: string
+  id: string
   titleKey: string
   descKey: string
   icon: IconName
 }
 
 export interface ClosedTestingStepSpec {
-  code: string
+  step: number
   titleKey: string
   descKey: string
   actionKey: string
@@ -19,22 +19,21 @@ export interface ClosedTestingStepSpec {
 
 export interface SupportChannelSpec {
   id: string
-  code: string
   labelKey: string
   href: string | null
   icon: IconName
 }
 
 export const PRIVACY_SECTIONS: PrivacySectionSpec[] = [
-  { code: '01', titleKey: 'privacy.s1_title', descKey: 'privacy.s1_desc', icon: 'shield' },
-  { code: '02', titleKey: 'privacy.s2_title', descKey: 'privacy.s2_desc', icon: 'folder' },
-  { code: '03', titleKey: 'privacy.s3_title', descKey: 'privacy.s3_desc', icon: 'lyrics' },
-  { code: '04', titleKey: 'privacy.s4_title', descKey: 'privacy.s4_desc', icon: 'check' },
+  { id: 'local-only', titleKey: 'privacy.s1_title', descKey: 'privacy.s1_desc', icon: 'shield' },
+  { id: 'storage', titleKey: 'privacy.s2_title', descKey: 'privacy.s2_desc', icon: 'folder' },
+  { id: 'lyrics', titleKey: 'privacy.s3_title', descKey: 'privacy.s3_desc', icon: 'lyrics' },
+  { id: 'no-ads', titleKey: 'privacy.s4_title', descKey: 'privacy.s4_desc', icon: 'check' },
 ]
 
 export const CLOSED_TESTING_STEPS: ClosedTestingStepSpec[] = [
   {
-    code: '01',
+    step: 1,
     titleKey: 'closed_testing.steps.join_group.title',
     descKey: 'closed_testing.steps.join_group.description',
     actionKey: 'closed_testing.steps.join_group.action',
@@ -42,7 +41,7 @@ export const CLOSED_TESTING_STEPS: ClosedTestingStepSpec[] = [
     icon: 'users',
   },
   {
-    code: '02',
+    step: 2,
     titleKey: 'closed_testing.steps.accept_invite.title',
     descKey: 'closed_testing.steps.accept_invite.description',
     actionKey: 'closed_testing.steps.accept_invite.action',
@@ -50,7 +49,7 @@ export const CLOSED_TESTING_STEPS: ClosedTestingStepSpec[] = [
     icon: 'mail',
   },
   {
-    code: '03',
+    step: 3,
     titleKey: 'closed_testing.steps.install_app.title',
     descKey: 'closed_testing.steps.install_app.description',
     actionKey: 'closed_testing.steps.install_app.action',
@@ -62,14 +61,12 @@ export const CLOSED_TESTING_STEPS: ClosedTestingStepSpec[] = [
 export const SUPPORT_CHANNELS: SupportChannelSpec[] = [
   {
     id: 'discord',
-    code: 'COMMUNITY // LIVE',
     labelKey: 'support.links.discord',
     href: EXTERNAL_LINKS.discord,
     icon: 'chat',
   },
   {
     id: 'telegram',
-    code: 'CHANNEL // OPTIONAL',
     labelKey: 'support.links.telegram',
     href: EXTERNAL_LINKS.telegram,
     icon: 'mail',

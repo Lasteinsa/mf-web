@@ -3,23 +3,23 @@ import { SectionHeader } from './section-header'
 import { Text } from './text'
 
 export interface PageHeaderProps {
-  kicker: string
-  code: string
+  eyebrow?: string
+  meta?: string
   title: ReactNode
   subtitle?: ReactNode
   variant?: 'display' | 'page-title'
 }
 
 export function PageHeader({
-  kicker,
-  code,
+  eyebrow,
+  meta,
   title,
   subtitle,
   variant = 'page-title',
 }: PageHeaderProps) {
   return (
     <div className={variant === 'display' ? 'space-y-4' : 'space-y-3'}>
-      <SectionHeader kicker={kicker} code={code} />
+      {eyebrow && <SectionHeader title={eyebrow} meta={meta} />}
       <Text as="h1" variant={variant}>
         {title}
       </Text>

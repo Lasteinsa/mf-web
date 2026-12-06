@@ -14,7 +14,7 @@ function GuideChapterCard({ doc }: { doc: GuideDoc }) {
             <div className="flex size-9 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
               <Icon name={doc.icon} size="md" />
             </div>
-            <Text variant="meta">DOC.{doc.code}</Text>
+            <Text variant="meta">{doc.order} / {GUIDE_DOCS.length}</Text>
           </div>
           <Text as="h2" variant="card-title" className="group-hover:text-accent transition-colors">
             {t(doc.titleKey)}
@@ -24,7 +24,7 @@ function GuideChapterCard({ doc }: { doc: GuideDoc }) {
           </Text>
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-rule font-mono text-xs uppercase text-muted group-hover:text-ink transition-colors">
+        <div className="flex items-center justify-between pt-3 border-t border-rule font-mono text-xs text-muted group-hover:text-ink transition-colors">
           <span>/guide/{doc.slug}</span>
           <Icon
             name="arrow-right"
@@ -43,8 +43,8 @@ export default function GuideIndexPage() {
   return (
     <section className="space-y-8">
       <PageHeader
-        kicker="GUIDE // MANUAL"
-        code={`${GUIDE_DOCS.length} CHAPTERS`}
+        eyebrow={t('navbar.guide')}
+        meta={`${GUIDE_DOCS.length} chapters`}
         title={t('guide.title')}
         subtitle={t('guide.subtitle')}
       />
