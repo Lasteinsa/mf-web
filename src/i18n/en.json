@@ -241,6 +241,9 @@
     "donate_btn": "Support on Trakteer",
     "kofi_btn": "Support on Ko-Fi",
     "privacy_policy": "Privacy Policy",
+    "supporters": "Our Supporters",
+    "contributors": "Contributors",
+    "usb_dacs": "USB DACs",
     "copyright": "© 2026 MF Music Player. All rights reserved."
   },
   "privacy": {
@@ -326,6 +329,29 @@
     "title": "USB DAC Compatibility",
     "description": "Check if your USB DAC is supported for Bit-Perfect playback in Mellifluous. This list is continuously updated based on community testing.",
     "search_placeholder": "Search by brand or type (e.g. FiiO, Dongle)...",
-    "no_results": "No USB DACs found matching \"{{query}}\"."
+    "no_results": "No USB DACs found matching \"{{query}}\".",
+    "status_working": "Working",
+    "status_not_working": "Not Working",
+    "count_label": "{{count}} verified entries"
+  },
+  "common": {
+    "boot_tag": "BOOT",
+    "boot_prefix": "MOUNT //",
+    "loading_kicker": "LOADING // ROUTE",
+    "loading_prefix": "FETCH //",
+    "error_kicker": "FAULT // CHUNK",
+    "error_title": "Route Load Failed",
+    "error_desc": "Could not load this page. Check your connection and retry.",
+    "retry": "Retry",
+    "back_home": "Back to Home",
+    "not_found_kicker": "404 // LOST ROUTE",
+    "not_found_title": "Page Not Found",
+    "not_found_desc": "The requested route does not exist on this specification sheet.",
+    "back_to_guide": "Back to Guide",
+    "previous": "Previous",
+    "next": "Next",
+    "unavailable": "Unavailable",
+    "see_supporters_prompt": "Want to see who has already backed Mellifluous?",
+    "see_supporters_cta": "View Our Supporters"
   }
 }

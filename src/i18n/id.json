@@ -240,7 +240,10 @@
     "description": "MF Music Player is 100% free and will always remain free. However, your support is what keeps the development alive, ensures continuous updates, and helps this project thrive!",
     "donate_btn": "Support on Trakteer",
     "kofi_btn": "Support on Ko-Fi",
-    "privacy_policy": "Privacy Policy",
+    "privacy_policy": "Kebijakan Privasi",
+    "supporters": "Pendukung Kami",
+    "contributors": "Kontributor",
+    "usb_dacs": "USB DAC",
     "copyright": "© 2026 MF Music Player. All rights reserved."
   },
   "privacy": {
@@ -326,6 +329,29 @@
     "title": "Kompatibilitas USB DAC",
     "description": "Periksa apakah USB DAC milikmu didukung untuk pemutaran Bit-Perfect di Mellifluous. Daftar ini terus diperbarui berdasarkan pengujian komunitas.",
     "search_placeholder": "Cari berdasarkan merek atau tipe (mis. FiiO, Dongle)...",
-    "no_results": "Tidak ada USB DAC yang cocok dengan \"{{query}}\"."
+    "no_results": "Tidak ada USB DAC yang cocok dengan \"{{query}}\".",
+    "status_working": "Berfungsi",
+    "status_not_working": "Tidak Berfungsi",
+    "count_label": "{{count}} perangkat terverifikasi"
+  },
+  "common": {
+    "boot_tag": "BOOT",
+    "boot_prefix": "MOUNT //",
+    "loading_kicker": "MEMUAT // RUTE",
+    "loading_prefix": "FETCH //",
+    "error_kicker": "GALAT // CHUNK",
+    "error_title": "Gagal Memuat Halaman",
+    "error_desc": "Halaman ini gagal dimuat. Periksa koneksimu lalu coba lagi.",
+    "retry": "Coba Lagi",
+    "back_home": "Kembali ke Beranda",
+    "not_found_kicker": "404 // RUTE HILANG",
+    "not_found_title": "Halaman Tidak Ditemukan",
+    "not_found_desc": "Rute yang diminta tidak tersedia pada dokumentasi ini.",
+    "back_to_guide": "Kembali ke Panduan",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "unavailable": "Belum Tersedia",
+    "see_supporters_prompt": "Ingin melihat siapa saja yang telah mendukung Mellifluous?",
+    "see_supporters_cta": "Lihat Pendukung Kami"
   }
 }

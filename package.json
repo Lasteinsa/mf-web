@@ -5,16 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "deploy": "vite build && wrangler deploy",
+    "build": "tsc -b && vite build",
+    "deploy": "bun run build && wrangler deploy",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",
-    "framer-motion": "^12.42.2",
     "i18next": "^26.3.6",
-    "lucide-react": "^1.23.0",
+    "motion": "^15.0.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-i18next": "^17.0.9",
@@ -22,6 +21,10 @@
     "tailwindcss": "^4.3.2"
   },
   "devDependencies": {
+    "@fontsource-variable/oswald": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@iconify-json/solar": "^1.2.18",
+    "@iconify/tailwind4": "^1.2.3",
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
