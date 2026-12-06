@@ -35,6 +35,10 @@ export const ICON_CLASSES = {
   play: 'icon-[solar--play-circle-bold-duotone]',
   palette: 'icon-[solar--pallete-2-bold-duotone]',
   refresh: 'icon-[solar--refresh-bold-duotone]',
+  eq: 'icon-[solar--tuning-square-2-bold-duotone]',
+  tools: 'icon-[solar--settings-bold-duotone]',
+  server: 'icon-[solar--server-minimalistic-bold-duotone]',
+  bolt: 'icon-[solar--bolt-bold-duotone]',
 } as const
 
 export type IconName = keyof typeof ICON_CLASSES
