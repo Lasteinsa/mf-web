@@ -23,7 +23,7 @@ export function MainLayout() {
 
   return (
     <div className="relative min-h-screen flex flex-col bg-canvas text-ink selection:bg-ink selection:text-canvas">
-      <div className="pointer-events-none fixed inset-0 z-0 blueprint-grid" aria-hidden="true" />
+      <div className="pointer-events-none fixed inset-0 z-0 paper-grid" aria-hidden="true" />
       <TopSpecBar />
 
       <main className="relative z-10 flex-1 w-full max-w-5xl mx-auto px-page-x pt-10 sm:pt-12 pb-8">

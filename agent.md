@@ -30,8 +30,8 @@
 ---
 
 ## 4. Design System & Motion Discipline (Aligned with `lasteinsa`)
-- **Tactical Theme**:
-  - Semantic tokens live directly in `@theme` and `:root` inside `src/index.css` using the Tactical blueprint palette, sharp radii, and 2px offset shadows.
+- **Warm Paper Theme**:
+  - Semantic tokens live directly in `@theme` and `:root` inside `src/index.css` using the Warm Paper palette, rounded tactile geometry, 4px offset shadows, and 24px dot grid.
   - Never hardcode raw Tailwind palette colors (`slate-*`, `blue-*`, `emerald-*`, `orange-*`) in UI components or pages; compose from canonical primitives in `src/components/ui/`.
   - **No AI UI/Copy Templating**: Never ship em-dashes, decorative slash kickers (`00 // ...`, `GUIDE // ...`), invented serial codes (`MOD.01`, `DOC.01`, `IDX.01`, `CLAUSE.01`), faux-terminal chrome (`BOOT`, `MOUNT //`, `FETCH //`), oversized decorative background route numbers, or cliché marketing copy. Use plain, direct labels.
 - **Offline Fonts & Icons**:
