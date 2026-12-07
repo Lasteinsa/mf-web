@@ -6,7 +6,6 @@ import { BrandMark, Button, Icon } from '@/components/ui'
 import { DRAWER_TRANSITION, SHELL_ENTER_TRANSITION } from '@/constants/motion'
 import { PRIMARY_NAV_ITEMS, type NavLinkItem } from '@/data/navigation'
 import { SITE_META } from '@/data/site'
-import { useTheme } from '@/hooks/use-theme'
 import { setAppLanguage } from '@/i18n/i18n'
 
 function isItemActive(item: NavLinkItem, pathname: string): boolean {
@@ -84,7 +83,6 @@ function MobileDrawer({ open, pathname, onClose }: { open: boolean; pathname: st
 
 function TopBarActions({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: () => void }) {
   const { i18n } = useTranslation()
-  const { theme, toggleTheme } = useTheme()
   const currentLang = i18n.language === 'id' ? 'id' : 'en'
 
   return (
@@ -97,10 +95,6 @@ function TopBarActions({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggle
       >
         <Icon name="globe" size="xs" />
         <span>{currentLang.toUpperCase()}</span>
-      </Button>
-      <Button size="sm" variant="outline" onClick={toggleTheme} aria-label="Switch theme variant">
-        <Icon name="theme" size="xs" />
-        <span className="hidden sm:inline">{theme}</span>
       </Button>
       <Button
         size="sm"

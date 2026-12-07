@@ -15,7 +15,6 @@ export const ICON_CLASSES = {
   check: 'icon-[solar--check-circle-bold-duotone]',
   warning: 'icon-[solar--danger-triangle-bold-duotone]',
   info: 'icon-[solar--info-circle-bold-duotone]',
-  theme: 'icon-[solar--colour-tuning-bold-duotone]',
   globe: 'icon-[solar--global-bold-duotone]',
   'arrow-right': 'icon-[solar--arrow-right-bold-duotone]',
   'arrow-left': 'icon-[solar--arrow-left-bold-duotone]',
