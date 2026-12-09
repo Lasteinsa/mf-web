@@ -8,15 +8,15 @@ export interface SurfaceProps extends ComponentProps<'div'> {
 }
 
 const baseClasses: Record<SurfaceVariant, string> = {
-  tactile: 'rounded-card bg-surface border-2 border-ink shadow-card',
-  tile: 'rounded-tile bg-surface border-[1.5px] border-rule',
+  tactile: 'rounded-card bg-surface border-2 border-ink',
+  tile: 'rounded-tile bg-surface border border-rule',
   panel: 'rounded-tile bg-surface border border-rule',
 }
 
 const interactiveClasses: Record<SurfaceVariant, string> = {
   tactile:
-    'transition-[transform,box-shadow] duration-120 hover:-translate-0.5 hover:shadow-card-hover active:translate-0.5 active:shadow-card-active',
-  tile: 'transition-[border-color,transform,box-shadow] duration-100 hover:border-ink hover:-translate-px hover:shadow-tile-hover',
+    'transition-[border-color,transform] duration-120 hover:border-accent hover:-translate-0.5 active:translate-0',
+  tile: 'transition-colors duration-100 hover:border-ink',
   panel: 'transition-colors duration-100 hover:border-ink',
 }
 

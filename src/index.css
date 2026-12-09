@@ -4,17 +4,17 @@
 @import "@fontsource-variable/oswald";
 
 @theme {
-  --color-canvas: #f2efe9;
-  --color-surface: #faf8f4;
-  --color-surface-subtle: #e7e2d8;
-  --color-ink: #262421;
-  --color-muted: #635d55;
-  --color-rule: #d6cfc2;
-  --color-accent: #b9382c;
-  --color-accent-ink: #faf8f4;
-  --color-positive: #246646;
-  --color-warning: #8a5300;
-  --color-danger: #b9382c;
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eef0f4;
+  --color-ink: #111318;
+  --color-muted: #596070;
+  --color-rule: #d8dde6;
+  --color-accent: #1a56db;
+  --color-accent-ink: #ffffff;
+  --color-positive: #0f6e4b;
+  --color-warning: #9a5400;
+  --color-danger: #c62828;
 
   --font-sans: 'Outfit Variable', 'Outfit', sans-serif;
   --font-heading: 'Oswald Variable', 'Oswald', sans-serif;
@@ -31,11 +31,6 @@
   --radius-tile: 0.5rem;
   --radius-card: 0.5rem;
   --radius-dock: 1rem;
-
-  --shadow-card: 4px 4px 0 var(--color-ink);
-  --shadow-card-hover: 6px 6px 0 var(--color-ink);
-  --shadow-card-active: 2px 2px 0 var(--color-ink);
-  --shadow-tile-hover: 3px 3px 0 var(--color-ink);
 }
 
 :root {
