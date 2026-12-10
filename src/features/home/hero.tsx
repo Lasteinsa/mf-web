@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { ParallaxLayer } from '@/components/parallax-layer'
 import { ActionLink, Badge, Icon, PageHeader, Surface, Text } from '@/components/ui'
+import { PARALLAX_DEPTHS } from '@/constants/motion'
 import { HERO_ACTIONS } from '@/data/home'
 
 function HeroActionRow() {
@@ -78,7 +80,9 @@ export function Hero() {
         <HeroActionRow />
       </div>
 
-      <GuideSpotlightCard />
+      <ParallaxLayer depth={PARALLAX_DEPTHS.card}>
+        <GuideSpotlightCard />
+      </ParallaxLayer>
     </section>
   )
 }

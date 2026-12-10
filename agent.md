@@ -40,6 +40,7 @@
 - **Async `LazyMotion` & Transitions**:
   - Use `m.*` from `motion/react` under `<LazyMotion features={...} strict>` (`domAnimation` loaded asynchronously via `src/lib/motion-features.ts`). Never import eager `motion` or `framer-motion`.
   - Cold boot hands off from `#boot-shell` in `index.html` to a non-blocking dissolving `<BootScreen />`; route transitions use `<AnimatePresence mode="wait" initial={false}>` with post-exit scroll reset, `<RouteFallback />` (`120ms` CSS anti-flicker), and `<RouteErrorBoundary />`.
+  - Parallax (`src/lib/parallax-input.ts`, `src/hooks/use-pointer-parallax.ts`, `src/components/parallax-layer.tsx`) drives `MotionValue` compositor transforms (`0` React re-renders/frame) using passive pointer, touch/scroll, and calibrated auto-gyro listeners while strictly respecting `useReducedMotion()`. Keep foreground parallax off dense documentation prose and tables.
 
 ---
 
