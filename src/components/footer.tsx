@@ -44,7 +44,7 @@ function FooterLinksBar() {
           <Link
             key={item.id}
             to={item.to}
-            className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted hover:text-ink transition-colors"
+            className="flex items-center gap-2 text-xs font-sans font-medium text-muted hover:text-ink transition-colors"
           >
             <Icon name={item.icon} size="xs" />
             <span>{t(item.labelKey)}</span>
@@ -58,7 +58,7 @@ function FooterLinksBar() {
           href={SITE_META.parentSiteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-muted hover:text-ink transition-colors"
+          className="inline-flex items-center gap-1 font-sans text-xs font-medium text-muted hover:text-ink transition-colors"
         >
           <span>{SITE_META.parentBrand}</span>
           <Icon name="arrow-up-right" size="xs" />

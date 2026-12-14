@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ParallaxLayer } from '@/components/parallax-layer'
+import { ParallaxLayer, ParallaxProvider } from '@/components/parallax-layer'
 import { ActionLink, Badge, Icon, PageHeader, Surface, Text } from '@/components/ui'
 import { PARALLAX_DEPTHS } from '@/constants/motion'
 import { HERO_ACTIONS } from '@/data/home'
@@ -36,14 +36,13 @@ function GuideSpotlightCard() {
   const { t } = useTranslation()
 
   return (
-    <Link to="/guide" className="block group">
+    <Link to="/guide" className="block group max-w-xl">
       <Surface variant="tactile" interactive className="p-card flex items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-4">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-tile border border-rule bg-surface-subtle text-accent">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-tile bg-canvas text-accent">
             <Icon name="book" size="md" />
           </div>
           <div className="space-y-1">
-            <Text variant="kicker">{t('navbar.guide')}</Text>
             <Text as="h2" variant="card-title">
               {t('hero.guide_prompt')}
             </Text>
@@ -65,11 +64,10 @@ export function Hero() {
   const { t } = useTranslation()
 
   return (
-    <section className="space-y-8">
-      <div className="space-y-5">
+    <section className="sm:min-h-[calc(100svh-8rem)] flex flex-col justify-center py-6 sm:py-12 space-y-10">
+      <div className="space-y-6">
         <PageHeader
           variant="display"
-          eyebrow={t('hero.badge')}
           title={
             <>
               {t('hero.title_1')} <span className="text-accent">{t('hero.title_2')}</span>
@@ -80,9 +78,11 @@ export function Hero() {
         <HeroActionRow />
       </div>
 
-      <ParallaxLayer depth={PARALLAX_DEPTHS.card}>
-        <GuideSpotlightCard />
-      </ParallaxLayer>
+      <ParallaxProvider>
+        <ParallaxLayer depth={PARALLAX_DEPTHS.card} className="max-w-xl">
+          <GuideSpotlightCard />
+        </ParallaxLayer>
+      </ParallaxProvider>
     </section>
   )
 }

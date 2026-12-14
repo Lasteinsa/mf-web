@@ -11,10 +11,10 @@ export interface TextProps {
 }
 
 const variantClasses: Record<TextVariant, string> = {
-  display: 'font-heading font-bold uppercase tracking-tight leading-[0.96] text-4xl sm:text-6xl text-balance',
-  'page-title': 'font-heading font-bold uppercase tracking-tight leading-[1.02] text-3xl sm:text-5xl text-balance',
-  'card-title': 'font-heading font-bold uppercase tracking-tight text-xl sm:text-2xl',
-  kicker: 'font-heading text-xs font-bold uppercase tracking-[0.16em] text-accent',
+  display: 'font-heading font-semibold tracking-[var(--heading-tracking)] leading-[1.06] text-4xl sm:text-6xl text-balance',
+  'page-title': 'font-heading font-semibold tracking-[var(--heading-tracking)] leading-[1.1] text-3xl sm:text-5xl text-balance',
+  'card-title': 'font-heading font-semibold tracking-[-0.015em] leading-snug text-lg sm:text-xl',
+  kicker: 'font-sans text-xs font-semibold text-accent',
   body: 'font-sans text-sm sm:text-base leading-relaxed text-muted',
   meta: 'font-mono text-xs text-muted',
 }

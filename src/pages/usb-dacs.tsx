@@ -41,7 +41,6 @@ export default function UsbDacsPage() {
   return (
     <section className="space-y-section">
       <PageHeader
-        eyebrow={t('navbar.usb_dacs')}
         meta={t('usb_dacs.count_label', { count: matches.length })}
         title={t('usb_dacs.title')}
         subtitle={t('usb_dacs.description')}

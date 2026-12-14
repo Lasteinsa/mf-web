@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { SectionHeader } from './section-header'
 import { Text } from './text'
 
 export interface PageHeaderProps {
@@ -17,9 +16,15 @@ export function PageHeader({
   subtitle,
   variant = 'page-title',
 }: PageHeaderProps) {
+  const label = eyebrow && meta ? `${eyebrow} · ${meta}` : (eyebrow ?? meta)
+
   return (
     <div className={variant === 'display' ? 'space-y-4' : 'space-y-3'}>
-      {eyebrow && <SectionHeader title={eyebrow} meta={meta} />}
+      {label && (
+        <Text variant="meta" as="div">
+          {label}
+        </Text>
+      )}
       <Text as="h1" variant={variant}>
         {title}
       </Text>

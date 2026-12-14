@@ -8,7 +8,6 @@
     "support": "Support"
   },
   "hero": {
-    "badge": "Local Music Player for Android",
     "title_1": "Mellifluous",
     "title_2": "Music Player",
     "description": "Local music player for Android with bit-perfect USB DAC output, 15-band parametric EQ, synced lyrics, and customizable themes.",
@@ -20,8 +19,7 @@
     "guide_link": "Browse all 14 guide chapters covering audio, EQ, lyrics, sync, and tools"
   },
   "features": {
-    "badge": "Features",
-    "title": "Features Built for Every Listener",
+    "title": "Features",
     "f1_title": "Bit-Perfect USB DAC & 15-Band PEQ",
     "f1_desc": "Stream direct UAC1/UAC2 PCM and Native/DoP DSD via bundled MF-AudioCore, or use Android Mixer with 15-band Parametric EQ, AutoEQ import, and ReplayGain 2.0.",
     "f2_title": "WebDAV, SMB, MF-Sync & MfLink",

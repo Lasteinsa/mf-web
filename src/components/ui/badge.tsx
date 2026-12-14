@@ -11,11 +11,11 @@ export interface BadgeProps {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  subtle: 'px-2 py-0.5 rounded-control font-mono uppercase tracking-wider bg-surface-subtle text-ink',
-  outline: 'px-2 py-0.5 rounded-control border border-ink font-mono uppercase text-ink',
-  accent: 'px-2 py-0.5 rounded-control border border-accent bg-accent font-mono uppercase text-accent-ink',
-  ink: 'px-3 py-1 rounded-control font-heading font-bold uppercase tracking-[0.12em] bg-ink text-canvas transition-colors group-hover:bg-accent group-hover:text-accent-ink',
-  status: 'inline-flex items-center gap-1.5 font-heading font-bold uppercase tracking-[0.12em]',
+  subtle: 'px-2.5 py-0.5 rounded-control font-sans bg-surface-subtle text-ink',
+  outline: 'px-2.5 py-0.5 rounded-control border border-rule font-sans text-ink',
+  accent: 'px-2.5 py-0.5 rounded-control bg-accent font-sans text-accent-ink',
+  ink: 'px-3 py-1 rounded-control font-sans font-medium bg-ink text-canvas transition-colors group-hover:bg-accent group-hover:text-accent-ink',
+  status: 'inline-flex items-center gap-1.5 font-sans font-medium',
 }
 
 const statusDotClasses: Record<BadgeTone, string> = {

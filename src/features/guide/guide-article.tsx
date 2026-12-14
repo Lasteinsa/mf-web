@@ -119,7 +119,7 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
   if (block.type === 'paragraph') return <Text variant="body">{t(block.key)}</Text>
   if (block.type === 'heading') {
     return (
-      <div className="pt-3 space-y-2">
+      <div className="pt-6 space-y-2.5">
         <Text as="h2" variant="card-title">{t(block.titleKey)}</Text>
         {block.descKey && <Text variant="body">{t(block.descKey)}</Text>}
       </div>
@@ -158,11 +158,11 @@ function GuidePager({ doc }: { doc: GuideDoc }) {
       {prev ? (
         <Link to={`/guide/${prev.slug}`} className="group block">
           <Surface variant="tile" interactive className="p-tile space-y-1">
-            <div className="flex items-center gap-1.5 font-mono text-xs uppercase text-muted">
+            <div className="flex items-center gap-1.5 font-sans text-xs font-medium text-muted">
               <Icon name="arrow-left" size="xs" />
               <span>{t('common.previous')}</span>
             </div>
-            <div className="font-heading text-base font-bold uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+            <div className="font-heading text-base font-semibold tracking-tight text-ink group-hover:text-accent transition-colors">
               {prev.order}. {t(prev.titleKey)}
             </div>
           </Surface>
@@ -174,11 +174,11 @@ function GuidePager({ doc }: { doc: GuideDoc }) {
       {next && (
         <Link to={`/guide/${next.slug}`} className="group block sm:text-right">
           <Surface variant="tile" interactive className="p-tile space-y-1">
-            <div className="flex items-center sm:justify-end gap-1.5 font-mono text-xs uppercase text-muted">
+            <div className="flex items-center sm:justify-end gap-1.5 font-sans text-xs font-medium text-muted">
               <span>{t('common.next')}</span>
               <Icon name="arrow-right" size="xs" />
             </div>
-            <div className="font-heading text-base font-bold uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+            <div className="font-heading text-base font-semibold tracking-tight text-ink group-hover:text-accent transition-colors">
               {next.order}. {t(next.titleKey)}
             </div>
           </Surface>
@@ -192,18 +192,18 @@ export function GuideArticle({ doc }: { doc: GuideDoc }) {
   const { t } = useTranslation()
 
   return (
-    <article className="space-y-8">
+    <article className="space-y-10">
       <Link
         to="/guide"
-        className="inline-flex lg:hidden items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted hover:text-ink transition-colors"
+        className="inline-flex lg:hidden items-center gap-2 font-sans text-xs font-medium text-muted hover:text-ink transition-colors"
       >
         <Icon name="arrow-left" size="xs" />
         <span>{t('common.back_to_guide')}</span>
       </Link>
 
-      <PageHeader eyebrow={t('navbar.guide')} meta={`${doc.order} / ${GUIDE_DOCS.length}`} title={t(doc.titleKey)} />
+      <PageHeader meta={`${doc.order} / ${GUIDE_DOCS.length}`} title={t(doc.titleKey)} />
 
-      <div className="space-y-6">
+      <div className="space-y-8">
         {doc.blocks.map((block, index) => (
           <GuideBlockView key={`${doc.slug}-${block.type}-${index}`} block={block} />
         ))}

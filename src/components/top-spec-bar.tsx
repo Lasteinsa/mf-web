@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
+import { DesignSwitcher } from '@/components/design-switcher'
 import { BrandMark, Button, Icon } from '@/components/ui'
 import { DRAWER_TRANSITION, SHELL_ENTER_TRANSITION } from '@/constants/motion'
 import { PRIMARY_NAV_ITEMS, type NavLinkItem } from '@/data/navigation'
@@ -27,8 +28,8 @@ function DesktopNav({ pathname }: { pathname: string }) {
             key={item.id}
             to={item.to}
             aria-current={active ? 'page' : undefined}
-            className={`px-3 py-1.5 rounded-control font-heading text-xs font-bold uppercase tracking-[0.14em] transition-colors ${
-              active ? 'bg-ink text-canvas' : 'text-muted hover:text-ink hover:bg-surface-subtle'
+            className={`px-3 py-1.5 rounded-control font-sans text-xs font-medium transition-colors ${
+              active ? 'bg-ink text-canvas' : 'text-muted hover:text-ink hover:bg-surface'
             }`}
           >
             {t(item.labelKey)}
@@ -47,7 +48,7 @@ function MobileDrawerLink({ item, active, onClose }: { item: NavLinkItem; active
       to={item.to}
       onClick={onClose}
       aria-current={active ? 'page' : undefined}
-      className={`flex items-center justify-between min-h-11 px-3 rounded-control font-heading text-sm font-bold uppercase tracking-[0.14em] transition-colors ${
+      className={`flex items-center justify-between min-h-11 px-3 rounded-control font-sans text-sm font-medium transition-colors ${
         active ? 'bg-ink text-canvas' : 'text-ink hover:bg-surface-subtle'
       }`}
     >
@@ -70,7 +71,7 @@ function MobileDrawer({ open, pathname, onClose }: { open: boolean; pathname: st
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={DRAWER_TRANSITION}
-          className="md:hidden border-b-2 border-ink bg-surface px-page-x py-4 space-y-1.5"
+          className="md:hidden border-b border-rule bg-canvas/95 backdrop-blur-md px-page-x py-4 space-y-1.5"
         >
           {PRIMARY_NAV_ITEMS.map((item) => (
             <MobileDrawerLink key={item.id} item={item} active={isItemActive(item, pathname)} onClose={onClose} />
@@ -87,6 +88,7 @@ function TopBarActions({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggle
 
   return (
     <div className="flex items-center gap-1.5 sm:gap-2">
+      <DesignSwitcher />
       <Button
         size="sm"
         variant="outline"
@@ -120,16 +122,16 @@ export function TopSpecBar() {
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={SHELL_ENTER_TRANSITION}
-      className="sticky top-0 z-40 border-b border-rule bg-canvas/92 backdrop-blur-sm"
+      className="sticky top-0 z-40 border-b border-rule/80 bg-canvas/82 backdrop-blur-md"
     >
-      <div className="h-12 max-w-5xl mx-auto px-page-x flex items-center justify-between gap-3">
+      <div className="h-14 max-w-5xl mx-auto px-page-x flex items-center justify-between gap-3">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
           className="flex items-center gap-2 text-ink hover:text-accent transition-colors"
         >
           <BrandMark className="size-5 text-accent" />
-          <span className="font-heading font-bold tracking-[0.14em] uppercase text-sm">
+          <span className="font-heading font-semibold tracking-[-0.015em] text-sm">
             {SITE_META.brand}
           </span>
         </Link>

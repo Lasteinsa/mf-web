@@ -1,42 +1,100 @@
 @import "tailwindcss";
 @plugin "@iconify/tailwind4";
-@import "@fontsource-variable/outfit";
-@import "@fontsource-variable/oswald";
+@import "@fontsource-variable/inter";
 
 @theme {
-  --color-canvas: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #eef0f4;
-  --color-ink: #111318;
-  --color-muted: #596070;
-  --color-rule: #d8dde6;
-  --color-accent: #1a56db;
+  --color-canvas: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-surface-subtle: #e8e8ed;
+  --color-ink: #1d1d1f;
+  --color-muted: #58585d;
+  --color-rule: #d2d2d7;
+  --color-accent: #0066cc;
   --color-accent-ink: #ffffff;
-  --color-positive: #0f6e4b;
+  --color-positive: #137333;
   --color-warning: #9a5400;
-  --color-danger: #c62828;
+  --color-danger: #c5221f;
 
-  --font-sans: 'Outfit Variable', 'Outfit', sans-serif;
-  --font-heading: 'Oswald Variable', 'Oswald', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'Inter', sans-serif;
+  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Inter', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --spacing-page-x: 1rem;
-  --spacing-section: 2.5rem;
-  --spacing-card: 1.5rem;
-  --spacing-tile: 1rem;
-  --spacing-grid: 0.75rem;
+  --spacing-section: 4rem;
+  --spacing-card: 1.75rem;
+  --spacing-tile: 1.25rem;
+  --spacing-grid: 1.5rem;
   --spacing-dock-pad: 0.375rem;
 
-  --radius-control: 0.25rem;
-  --radius-tile: 0.5rem;
-  --radius-card: 0.5rem;
-  --radius-dock: 1rem;
+  --radius-control: 9999px;
+  --radius-tile: 1rem;
+  --radius-card: 1.25rem;
+  --radius-dock: 1.25rem;
 }
 
 :root {
   color-scheme: light;
-  --pattern-bg: radial-gradient(var(--color-rule) 1px, transparent 1px);
-  --pattern-size: 24px 24px;
+  --surface-border: transparent;
+  --surface-border-hover: transparent;
+  --surface-hover-bg: var(--color-surface-subtle);
+  --input-border-bottom: 1px solid transparent;
+  --heading-tracking: -0.028em;
+}
+
+:root[data-design="material"] {
+  --color-canvas: #f8f9fe;
+  --color-surface: #edf1fa;
+  --color-surface-subtle: #dce4f5;
+  --color-ink: #191c22;
+  --color-muted: #44474f;
+  --color-rule: #cfd7e6;
+  --color-accent: #1a56db;
+  --color-accent-ink: #ffffff;
+  --color-positive: #146c38;
+  --color-warning: #8f4f00;
+  --color-danger: #ba1a1a;
+
+  --font-sans: Roboto, 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: Roboto, 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-control: 9999px;
+  --radius-tile: 1.25rem;
+  --radius-card: 1.5rem;
+  --radius-dock: 1.5rem;
+
+  --surface-border: transparent;
+  --surface-border-hover: transparent;
+  --surface-hover-bg: var(--color-surface-subtle);
+  --input-border-bottom: 1px solid transparent;
+  --heading-tracking: -0.02em;
+}
+
+:root[data-design="fluent"] {
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f0f0f0;
+  --color-ink: #242424;
+  --color-muted: #5c5c5c;
+  --color-rule: #e0e0e0;
+  --color-accent: #0f6cbd;
+  --color-accent-ink: #ffffff;
+  --color-positive: #107c10;
+  --color-warning: #9a5400;
+  --color-danger: #c50f1f;
+
+  --font-sans: 'Segoe UI', 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Segoe UI', 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-control: 0.25rem;
+  --radius-tile: 0.5rem;
+  --radius-card: 0.5rem;
+  --radius-dock: 0.5rem;
+
+  --surface-border: var(--color-rule);
+  --surface-border-hover: #bdbdbd;
+  --surface-hover-bg: #f5f5f5;
+  --input-border-bottom: 2px solid var(--color-muted);
+  --heading-tracking: -0.015em;
 }
 
 @media (min-width: 640px) {
@@ -59,9 +117,23 @@ body {
   outline-offset: 2px;
 }
 
-.paper-grid {
-  background-image: var(--pattern-bg);
-  background-size: var(--pattern-size);
+.surface-base {
+  border: 1px solid var(--surface-border);
+}
+
+.surface-interactive:hover {
+  border-color: var(--surface-border-hover);
+  background-color: var(--surface-hover-bg);
+}
+
+.search-field {
+  border: 1px solid var(--surface-border);
+  border-bottom: var(--input-border-bottom);
+}
+
+.search-field:focus {
+  border-color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
 }
 
 @keyframes loaderReveal {
@@ -90,6 +162,12 @@ body {
   animation: progressSweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .loader-reveal {
     animation: none;
@@ -99,5 +177,9 @@ body {
     animation: none;
     width: 100%;
     transform: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms;
   }
 }

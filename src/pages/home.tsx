@@ -4,7 +4,7 @@ import { Hero } from '@/features/home/hero'
 
 export default function HomePage() {
   return (
-    <div className="space-y-14 sm:space-y-16">
+    <div className="space-y-24 sm:space-y-36">
       <Hero />
       <FeatureGrid />
       <CommunityCta />

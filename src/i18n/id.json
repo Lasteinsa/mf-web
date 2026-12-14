@@ -8,7 +8,6 @@
     "support": "Bantuan"
   },
   "hero": {
-    "badge": "Pemutar Musik Lokal untuk Android",
     "title_1": "Mellifluous",
     "title_2": "Music Player",
     "description": "Pemutar musik lokal untuk Android dengan output USB DAC bit-perfect, equalizer parametrik 15-band, lirik tersinkronisasi, dan tema yang dapat disesuaikan.",
@@ -20,8 +19,7 @@
     "guide_link": "Jelajahi 14 bab panduan mencakup audio, EQ, lirik, sinkronisasi, dan alat"
   },
   "features": {
-    "badge": "Fitur",
-    "title": "Fitur untuk Setiap Pendengar",
+    "title": "Fitur",
     "f1_title": "USB DAC Bit-Perfect & PEQ 15-Band",
     "f1_desc": "Alirkan PCM UAC1/UAC2 dan DSD Native/DoP lewat MF-AudioCore bawaan, atau pakai Android Mixer dengan Equalizer Parametrik 15-band, impor AutoEQ, dan ReplayGain 2.0.",
     "f2_title": "WebDAV, SMB, MF-Sync & MfLink",

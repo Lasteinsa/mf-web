@@ -2,23 +2,14 @@ import { Suspense, useState, type ReactNode } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { Footer } from '@/components/footer'
-import { ParallaxLayer, ParallaxProvider } from '@/components/parallax-layer'
 import { RouteErrorBoundary } from '@/components/route-error-boundary'
 import { RouteFallback, RouteErrorFallback } from '@/components/route-fallback'
 import { TopSpecBar } from '@/components/top-spec-bar'
-import { PAGE_ENTER_TRANSITION, PAGE_EXIT_TRANSITION, PARALLAX_DEPTHS } from '@/constants/motion'
+import { PAGE_ENTER_TRANSITION, PAGE_EXIT_TRANSITION } from '@/constants/motion'
 import { SITE_META } from '@/data/site'
 
 function resetScrollPosition(): void {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-}
-
-function StageBackdrop() {
-  return (
-    <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
-      <ParallaxLayer depth={PARALLAX_DEPTHS.grid} className="absolute -inset-6 paper-grid" />
-    </div>
-  )
 }
 
 function RouteStage({
@@ -66,23 +57,20 @@ export function MainLayout() {
   const handleRetry = () => setRetryCount((count) => count + 1)
 
   return (
-    <ParallaxProvider>
-      <div className="relative min-h-screen flex flex-col bg-canvas text-ink selection:bg-ink selection:text-canvas">
-        <StageBackdrop />
-        <TopSpecBar />
+    <div className="relative min-h-screen flex flex-col bg-canvas text-ink selection:bg-ink selection:text-canvas">
+      <TopSpecBar />
 
-        <main className="relative z-10 flex-1 w-full max-w-5xl mx-auto px-page-x pt-10 sm:pt-12 pb-8">
-          <RouteStage
-            pathname={pathname}
-            routeKey={routeKey}
-            retryCount={retryCount}
-            onRetry={handleRetry}
-            outlet={outlet}
-          />
-        </main>
+      <main className="relative z-10 flex-1 w-full max-w-5xl mx-auto px-page-x pt-12 sm:pt-16 pb-16 sm:pb-24">
+        <RouteStage
+          pathname={pathname}
+          routeKey={routeKey}
+          retryCount={retryCount}
+          onRetry={handleRetry}
+          outlet={outlet}
+        />
+      </main>
 
-        {!hideFooter && <Footer />}
-      </div>
-    </ParallaxProvider>
+      {!hideFooter && <Footer />}
+    </div>
   )
 }

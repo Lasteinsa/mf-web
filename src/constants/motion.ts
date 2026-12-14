@@ -30,6 +30,5 @@ export const PARALLAX_SPRING = {
 }
 
 export const PARALLAX_DEPTHS = {
-  grid: -10,
   card: 4,
 } as const

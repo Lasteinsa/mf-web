@@ -7,9 +7,10 @@ export interface SectionHeaderProps {
 
 export function SectionHeader({ title, meta }: SectionHeaderProps) {
   return (
-    <div className="flex items-center gap-3">
-      <Text variant="kicker">{title}</Text>
-      <span className="flex-1 h-px bg-rule" aria-hidden="true" />
+    <div className="flex items-baseline justify-between gap-3 pb-2.5 border-b border-rule">
+      <h2 className="font-heading text-lg sm:text-xl font-semibold tracking-[-0.015em] text-ink">
+        {title}
+      </h2>
       {meta && <Text variant="meta">{meta}</Text>}
     </div>
   )

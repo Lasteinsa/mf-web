@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Badge, Icon, SectionHeader, Surface, Text } from '@/components/ui'
+import { Badge, Icon, Surface, Text } from '@/components/ui'
 import { COMMUNITY_CARDS, type CommunityCardSpec } from '@/data/home'
 
 function CommunityCard({ card }: { card: CommunityCardSpec }) {
@@ -10,7 +10,7 @@ function CommunityCard({ card }: { card: CommunityCardSpec }) {
     <Link to={card.to} className="block group">
       <Surface variant="tactile" interactive className="h-full p-card flex flex-col justify-between gap-6">
         <div className="space-y-3">
-          <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
+          <div className="flex size-10 items-center justify-center rounded-tile bg-canvas text-accent">
             <Icon name={card.icon} size="md" />
           </div>
           <Text as="h3" variant="card-title">
@@ -36,12 +36,16 @@ export function CommunityCta() {
   const { t } = useTranslation()
 
   return (
-    <section className="space-y-6">
-      <SectionHeader title={t('community_cta.title')} />
+    <section className="py-6 sm:py-12 space-y-10">
+      <div className="space-y-3">
+        <Text as="h2" variant="page-title">
+          {t('community_cta.title')}
+        </Text>
 
-      <Text variant="body" className="max-w-2xl">
-        {t('community_cta.description')}
-      </Text>
+        <Text variant="body" className="max-w-2xl">
+          {t('community_cta.description')}
+        </Text>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-grid">
         {COMMUNITY_CARDS.map((card) => (
