@@ -1,19 +1,6 @@
-import { lazy } from 'react'
 import { useRoutes } from 'react-router-dom'
 import { MainLayout } from '@/layouts/main-layout'
-
-const Home = lazy(() => import('@/pages/home'))
-const GuideLayout = lazy(() => import('@/pages/guide-layout'))
-const GuideIndex = lazy(() => import('@/pages/guide-index'))
-const GuideDetail = lazy(() => import('@/pages/guide-detail'))
-const Privacy = lazy(() => import('@/pages/privacy'))
-const Support = lazy(() => import('@/pages/support'))
-const ClosedTesting = lazy(() => import('@/pages/closed-testing'))
-const Donate = lazy(() => import('@/pages/donate'))
-const Supporters = lazy(() => import('@/pages/supporters'))
-const Contributors = lazy(() => import('@/pages/contributors'))
-const UsbDacs = lazy(() => import('@/pages/usb-dacs'))
-const NotFound = lazy(() => import('@/pages/not-found'))
+import { ROUTE_ENTRIES } from './registry'
 
 export function AppRoutes() {
   return useRoutes([
@@ -21,23 +8,24 @@ export function AppRoutes() {
       path: '/',
       element: <MainLayout />,
       children: [
-        { index: true, element: <Home /> },
+        { index: true, element: <ROUTE_ENTRIES.home.View /> },
         {
           path: 'guide',
-          element: <GuideLayout />,
+          element: <ROUTE_ENTRIES.guideLayout.View />,
           children: [
-            { index: true, element: <GuideIndex /> },
-            { path: ':slug', element: <GuideDetail /> },
+            { index: true, element: <ROUTE_ENTRIES.guideIndex.View /> },
+            { path: ':slug', element: <ROUTE_ENTRIES.guideDetail.View /> },
           ],
         },
-        { path: 'privacy', element: <Privacy /> },
-        { path: 'support', element: <Support /> },
-        { path: 'closed-testing', element: <ClosedTesting /> },
-        { path: 'donate', element: <Donate /> },
-        { path: 'supporters', element: <Supporters /> },
-        { path: 'contributors', element: <Contributors /> },
-        { path: 'usb-dacs', element: <UsbDacs /> },
-        { path: '*', element: <NotFound /> },
+        { path: 'privacy', element: <ROUTE_ENTRIES.privacy.View /> },
+        { path: 'support', element: <ROUTE_ENTRIES.support.View /> },
+        { path: 'closed-testing', element: <ROUTE_ENTRIES.closedTesting.View /> },
+        { path: 'donate', element: <ROUTE_ENTRIES.donate.View /> },
+        { path: 'supporters', element: <ROUTE_ENTRIES.supporters.View /> },
+        { path: 'contributors', element: <ROUTE_ENTRIES.contributors.View /> },
+        { path: 'usb-dacs', element: <ROUTE_ENTRIES.usbDacs.View /> },
+        { path: 'play', element: <ROUTE_ENTRIES.playUnavailable.View /> },
+        { path: '*', element: <ROUTE_ENTRIES.notFound.View /> },
       ],
     },
   ])

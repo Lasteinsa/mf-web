@@ -12,10 +12,15 @@ function HeroActionRow() {
     <div className="flex flex-wrap items-center gap-3 pt-1">
       {HERO_ACTIONS.map((action) =>
         action.href ? (
-          <ActionLink key={action.id} href={action.href} variant={action.primary ? 'primary' : 'outline'}>
+          <ActionLink
+            key={action.id}
+            href={action.href}
+            variant={action.primary ? 'primary' : 'outline'}
+            reloadDocument={action.reloadDocument}
+          >
             <Icon name={action.icon} size="sm" />
             <span>{t(action.labelKey)}</span>
-            <Icon name="arrow-up-right" size="xs" />
+            {action.external !== false && <Icon name="arrow-up-right" size="xs" />}
           </ActionLink>
         ) : (
           <Badge key={action.id} variant="subtle">
@@ -39,7 +44,7 @@ function GuideSpotlightCard() {
     <Link to="/guide" className="block group max-w-xl">
       <Surface variant="tactile" interactive className="p-card flex items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-4">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-tile bg-canvas text-accent">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-tile bg-canvas surface-base text-accent">
             <Icon name="book" size="md" />
           </div>
           <div className="space-y-1">

@@ -11,10 +11,10 @@ function SidebarLink({ doc, active }: { doc: GuideDoc; active: boolean }) {
       to={`/guide/${doc.slug}`}
       aria-current={active ? 'page' : undefined}
       className={`flex items-center gap-2.5 px-2.5 py-2 rounded-control text-xs transition-colors ${
-        active ? 'bg-ink text-canvas font-medium' : 'text-muted hover:text-ink hover:bg-surface-subtle'
+        active ? 'nav-active-pill nav-active-text font-medium' : 'text-muted hover:text-ink hover:bg-surface-subtle'
       }`}
     >
-      <span className={`font-mono ${active ? 'text-accent' : 'text-muted'}`}>{doc.order}.</span>
+      <span className={`font-mono ${active ? 'nav-active-text opacity-80' : 'text-muted'}`}>{doc.order}.</span>
       <span className="truncate">{t(doc.titleKey)}</span>
     </Link>
   )
@@ -38,7 +38,7 @@ export function GuideSidebar({ activeSlug }: { activeSlug: string }) {
 
         <Link
           to="/guide"
-          className="flex items-center gap-2 px-2.5 pt-3 border-t border-rule font-mono text-xs uppercase text-muted hover:text-ink transition-colors"
+          className="flex items-center gap-2 px-2.5 pt-3 border-t border-rule font-sans text-xs font-medium text-muted hover:text-ink transition-colors"
         >
           <Icon name="arrow-left" size="xs" />
           <span>{t('common.back_to_guide')}</span>

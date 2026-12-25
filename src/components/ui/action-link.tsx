@@ -7,6 +7,7 @@ export interface ActionLinkProps {
   variant?: ButtonVariant
   size?: ButtonSize
   className?: string
+  reloadDocument?: boolean
   children: ReactNode
 }
 
@@ -15,11 +16,19 @@ export function ActionLink({
   variant = 'outline',
   size = 'md',
   className = '',
+  reloadDocument = false,
   children,
 }: ActionLinkProps) {
   const classes = getButtonClassName(variant, size, false, className)
 
   if (href.startsWith('/')) {
+    if (reloadDocument) {
+      return (
+        <a href={href} className={classes}>
+          {children}
+        </a>
+      )
+    }
     return (
       <Link to={href} className={classes}>
         {children}

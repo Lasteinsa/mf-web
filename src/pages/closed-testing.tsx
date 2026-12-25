@@ -10,10 +10,10 @@ function TestingStepCard({ step }: { step: ClosedTestingStepSpec }) {
     <Surface variant="tactile" className="p-card flex flex-col justify-between gap-6">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
+          <div className="flex size-10 items-center justify-center rounded-tile bg-canvas surface-base text-accent">
             <Icon name={step.icon} size="md" />
           </div>
-          <Badge variant="outline">Step {step.step}</Badge>
+          <Text variant="meta">{step.step} / {CLOSED_TESTING_STEPS.length}</Text>
         </div>
 
         <Text as="h2" variant="card-title">

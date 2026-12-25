@@ -1,27 +1,8 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useRef, useState } from 'react'
 import { Button, Icon } from '@/components/ui'
 import { useDesignSystem } from '@/hooks/use-design-system'
+import { useMenuDismiss } from '@/hooks/use-menu-dismiss'
 import { DESIGN_SYSTEMS, type DesignSystemId } from '@/lib/design-system'
-
-function useMenuDismiss(open: boolean, ref: RefObject<HTMLDivElement | null>, onClose: () => void): void {
-  useEffect(() => {
-    if (!open) return
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) onClose()
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [open, ref, onClose])
-}
 
 function DesignMenu({
   activeId,
@@ -34,7 +15,7 @@ function DesignMenu({
     <div
       role="menu"
       aria-label="Design system options"
-      className="absolute right-0 mt-2 w-40 rounded-tile border border-rule bg-canvas p-1 shadow-lg z-50"
+      className="absolute right-0 mt-2 w-40 rounded-tile menu-popover p-1 z-50"
     >
       {DESIGN_SYSTEMS.map((option) => {
         const selected = option.id === activeId
@@ -46,11 +27,11 @@ function DesignMenu({
             aria-checked={selected}
             onClick={() => onSelect(option.id)}
             className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-control text-xs font-sans font-medium transition-colors cursor-pointer ${
-              selected ? 'bg-surface text-accent' : 'text-ink hover:bg-surface'
+              selected ? 'nav-active-pill nav-active-text' : 'text-ink hover:bg-surface'
             }`}
           >
             <span>{option.label}</span>
-            {selected && <Icon name="check" size="xs" className="text-accent" />}
+            {selected && <Icon name="check" size="xs" className="nav-active-text" />}
           </button>
         )
       })}

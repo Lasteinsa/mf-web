@@ -17,7 +17,7 @@ export function FeatureGrid() {
         <div className="grid w-full grid-cols-1 sm:grid-cols-2 gap-grid lg:w-2/3">
           {FEATURE_SPECS.map((feature) => (
             <Surface key={feature.id} variant="tile" className="p-card space-y-3.5">
-              <div className="flex size-10 items-center justify-center rounded-tile bg-canvas text-accent">
+              <div className="flex size-10 items-center justify-center rounded-tile bg-canvas surface-base text-accent">
                 <Icon name={feature.icon} size="md" />
               </div>
 

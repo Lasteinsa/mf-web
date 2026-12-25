@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Callout, Icon, PageHeader, Surface, Text } from '@/components/ui'
 import { GUIDE_DOCS, type GuideBlock, type GuideDoc, type KeyedItem, type NumberedItem } from '@/data/guides'
+import { useCustomDocumentTitle } from '@/hooks/use-document-title'
 
 function TitledBulletList({ items }: { items: KeyedItem[] }) {
   const { t } = useTranslation()
@@ -190,6 +191,7 @@ function GuidePager({ doc }: { doc: GuideDoc }) {
 
 export function GuideArticle({ doc }: { doc: GuideDoc }) {
   const { t } = useTranslation()
+  useCustomDocumentTitle(t(doc.titleKey))
 
   return (
     <article className="space-y-10">

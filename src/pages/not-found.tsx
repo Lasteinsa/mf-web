@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { ActionLink, Icon, PageHeader, Surface, Text } from '@/components/ui'
+import { useCustomDocumentTitle } from '@/hooks/use-document-title'
 
 export default function NotFoundPage() {
   const { pathname } = useLocation()
   const { t } = useTranslation()
+  useCustomDocumentTitle(t('common.not_found_title'))
 
   return (
     <section className="max-w-2xl space-y-section">

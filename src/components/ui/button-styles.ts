@@ -18,9 +18,7 @@ export function getButtonClassName(
   active: boolean,
   className: string,
 ): string {
-  const activeClass = active
-    ? 'border-ink bg-ink text-canvas hover:bg-ink hover:text-canvas'
-    : variantClasses[variant]
+  const activeClass = active ? 'toggle-active' : variantClasses[variant]
 
   return `inline-flex items-center justify-center gap-2 rounded-control border font-sans font-medium transition-[background-color,border-color,color,filter] cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${sizeClasses[size]} ${activeClass} ${className}`
 }

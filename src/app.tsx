@@ -3,6 +3,7 @@ import { AnimatePresence, LazyMotion, MotionConfig } from 'motion/react'
 import { BrowserRouter } from 'react-router-dom'
 import { BootScreen } from '@/components/boot-screen'
 import { AppRoutes } from '@/routes'
+import { preloadRouteForPath } from '@/routes/registry'
 
 const loadMotionFeatures = () => import('@/lib/motion-features').then((mod) => mod.default)
 
@@ -21,7 +22,10 @@ function useBootReady(): boolean {
       })
     }
 
-    void Promise.allSettled([import('@/lib/motion-features')]).then(finish)
+    void Promise.allSettled([
+      import('@/lib/motion-features'),
+      preloadRouteForPath(window.location.pathname),
+    ]).then(finish)
 
     return () => {
       active = false

@@ -1,4 +1,5 @@
 export { ActionLink, type ActionLinkProps } from './action-link'
+export { Avatar, type AvatarProps } from './avatar'
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './badge'
 export { BrandMark } from './brand-mark'
 export { Button, type ButtonProps } from './button'

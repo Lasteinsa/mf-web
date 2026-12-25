@@ -1,19 +1,16 @@
 {
   "navbar": {
-    "title": "MF Music Player",
     "home": "Home",
     "guide": "Guide",
     "usb_dacs": "USB DACs",
-    "privacy": "Privacy",
     "support": "Support"
   },
   "hero": {
     "title_1": "Mellifluous",
     "title_2": "Music Player",
     "description": "Local music player for Android with bit-perfect USB DAC output, 15-band parametric EQ, synced lyrics, and customizable themes.",
-    "download_apk": "Download APK",
     "google_play": "Google Play",
-    "google_play_close_testing": "Google Play (Early Access)",
+    "try_in_web": "Try in Web",
     "discord_support": "Discord",
     "guide_prompt": "Want to learn every feature?",
     "guide_link": "Browse all 14 guide chapters covering audio, EQ, lyrics, sync, and tools"
@@ -153,6 +150,11 @@
     "status_not_working": "Not Working",
     "count_label": "{{count}} verified entries"
   },
+  "play": {
+    "title": "Mellifluous Web is not built yet",
+    "subtitle": "The browser player bundle is downloaded on demand from /play/ once built.",
+    "unavailable_desc": "Run `bun run build:play` to generate the WasmGC web player bundle into `public/play/`, then reload this page."
+  },
   "common": {
     "loading": "Loading",
     "error_title": "Could not load page",
@@ -166,6 +168,9 @@
     "next": "Next",
     "unavailable": "Unavailable",
     "see_supporters_prompt": "Want to see who has already backed Mellifluous?",
-    "see_supporters_cta": "View Our Supporters"
+    "see_supporters_cta": "View Our Supporters",
+    "switch_language": "Switch language",
+    "toggle_menu": "Toggle navigation menu",
+    "clear_search": "Clear search"
   }
 }

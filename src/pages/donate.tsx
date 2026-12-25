@@ -9,7 +9,7 @@ function DonationOptionCard({ item }: { item: DonationLinkItem }) {
     <a href={item.url} target="_blank" rel="noopener noreferrer" className="block group">
       <Surface variant="tactile" interactive className="p-card flex items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-tile border border-rule bg-surface-subtle text-accent">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-tile bg-canvas surface-base text-accent">
             <Icon name="coffee" size="md" />
           </div>
           <div className="space-y-0.5">

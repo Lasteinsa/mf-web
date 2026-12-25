@@ -1,25 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { Icon, PageHeader, SectionHeader, Surface, Text } from '@/components/ui'
+import { Avatar, PageHeader, SectionHeader, Surface, Text } from '@/components/ui'
 import { getSupporters, type Supporter } from '@/repositories/public-data'
 
 function SupporterCard({ supporter }: { supporter: Supporter }) {
   return (
     <Surface variant="tile" className="p-tile flex items-center gap-3.5">
-      <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-control border border-rule bg-surface-subtle">
-        {supporter.imageUrl ? (
-          <img
-            src={supporter.imageUrl}
-            alt={supporter.name}
-            className="h-full w-full object-cover"
-            loading="lazy"
-          />
-        ) : (
-          <Icon name="user" size="md" className="text-muted" />
-        )}
-      </div>
+      <Avatar src={supporter.imageUrl} alt={supporter.name} />
 
       <div className="min-w-0 space-y-0.5">
-        <div className="font-heading text-base font-bold uppercase tracking-tight text-ink truncate">
+        <div className="font-heading text-base font-semibold tracking-[-0.015em] text-ink truncate">
           {supporter.name}
         </div>
         <Text variant="meta" as="div">

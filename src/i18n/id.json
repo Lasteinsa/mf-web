@@ -1,19 +1,16 @@
 {
   "navbar": {
-    "title": "MF Music Player",
     "home": "Beranda",
     "guide": "Panduan",
     "usb_dacs": "USB DAC",
-    "privacy": "Privasi",
     "support": "Bantuan"
   },
   "hero": {
     "title_1": "Mellifluous",
     "title_2": "Music Player",
     "description": "Pemutar musik lokal untuk Android dengan output USB DAC bit-perfect, equalizer parametrik 15-band, lirik tersinkronisasi, dan tema yang dapat disesuaikan.",
-    "download_apk": "Unduh APK",
     "google_play": "Google Play",
-    "google_play_close_testing": "Google Play (Join Internal Testing)",
+    "try_in_web": "Coba di Web",
     "discord_support": "Discord",
     "guide_prompt": "Ingin pelajari semua fitur?",
     "guide_link": "Jelajahi 14 bab panduan mencakup audio, EQ, lirik, sinkronisasi, dan alat"
@@ -153,6 +150,11 @@
     "status_not_working": "Tidak Berfungsi",
     "count_label": "{{count}} perangkat terverifikasi"
   },
+  "play": {
+    "title": "Mellifluous Web belum dibangun",
+    "subtitle": "Paket pemutar browser diunduh sesuai permintaan dari /play/ setelah dibangun.",
+    "unavailable_desc": "Jalankan `bun run build:play` untuk membangun paket pemutar WasmGC ke `public/play/`, lalu muat ulang halaman ini."
+  },
   "common": {
     "loading": "Memuat",
     "error_title": "Gagal memuat halaman",
@@ -166,6 +168,9 @@
     "next": "Berikutnya",
     "unavailable": "Belum Tersedia",
     "see_supporters_prompt": "Ingin melihat siapa saja yang telah mendukung Mellifluous?",
-    "see_supporters_cta": "Lihat Pendukung Kami"
+    "see_supporters_cta": "Lihat Pendukung Kami",
+    "switch_language": "Ganti bahasa",
+    "toggle_menu": "Buka atau tutup menu navigasi",
+    "clear_search": "Hapus pencarian"
   }
 }

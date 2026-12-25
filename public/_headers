@@ -1,0 +1,31 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/play/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/wasm
+
+/play/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/play/version.json
+  Cache-Control: no-store, no-cache, must-revalidate
+  Content-Type: application/json; charset=utf-8
+
+/play/manifest.webmanifest
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/manifest+json; charset=utf-8
+
+/play/icon-*.png
+  Cache-Control: public, max-age=604800
+
+/play/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/play/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/play/index.html
+  Cache-Control: public, max-age=0, must-revalidate

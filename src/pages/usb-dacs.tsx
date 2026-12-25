@@ -18,10 +18,9 @@ function DacRow({ dac }: { dac: UsbDac }) {
 }
 
 function DacBrandSection({ group }: { group: UsbDacGroup }) {
-  const count = group.items.length
   return (
     <div className="space-y-4">
-      <SectionHeader title={group.brand} meta={`${count} ${count === 1 ? 'model' : 'models'}`} />
+      <SectionHeader title={group.brand} meta={`${group.items.length}`} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid">
         {group.items.map((dac) => (
           <DacRow key={`${dac.brand}-${dac.type}`} dac={dac} />
@@ -52,6 +51,7 @@ export default function UsbDacsPage() {
           onChange={setQuery}
           placeholder={t('usb_dacs.search_placeholder')}
           ariaLabel={t('usb_dacs.search_placeholder')}
+          clearLabel={t('common.clear_search')}
         />
       </div>
 

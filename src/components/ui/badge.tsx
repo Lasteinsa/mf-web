@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type BadgeVariant = 'subtle' | 'outline' | 'accent' | 'ink' | 'status'
+export type BadgeVariant = 'subtle' | 'status'
 export type BadgeTone = 'accent' | 'positive' | 'warning' | 'danger'
 
 export interface BadgeProps {
@@ -12,9 +12,6 @@ export interface BadgeProps {
 
 const variantClasses: Record<BadgeVariant, string> = {
   subtle: 'px-2.5 py-0.5 rounded-control font-sans bg-surface-subtle text-ink',
-  outline: 'px-2.5 py-0.5 rounded-control border border-rule font-sans text-ink',
-  accent: 'px-2.5 py-0.5 rounded-control bg-accent font-sans text-accent-ink',
-  ink: 'px-3 py-1 rounded-control font-sans font-medium bg-ink text-canvas transition-colors group-hover:bg-accent group-hover:text-accent-ink',
   status: 'inline-flex items-center gap-1.5 font-sans font-medium',
 }
 

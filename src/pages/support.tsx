@@ -1,32 +1,40 @@
 import { useTranslation } from 'react-i18next'
-import { ActionLink, Badge, Icon, PageHeader, Surface, Text } from '@/components/ui'
+import { Badge, Icon, PageHeader, Surface, Text } from '@/components/ui'
 import { SUPPORT_CHANNELS, type SupportChannelSpec } from '@/data/pages'
 
 function SupportChannelCard({ channel }: { channel: SupportChannelSpec }) {
   const { t } = useTranslation()
+  const lead = (
+    <div className="flex items-center gap-4 min-w-0">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-tile bg-canvas surface-base text-accent">
+        <Icon name={channel.icon} size="md" />
+      </div>
+      <Text as="h2" variant="card-title" className={channel.href ? 'group-hover:text-accent transition-colors truncate' : 'truncate'}>
+        {t(channel.labelKey)}
+      </Text>
+    </div>
+  )
+
+  if (!channel.href) {
+    return (
+      <Surface variant="tile" className="p-card flex items-center justify-between gap-4">
+        {lead}
+        <Badge variant="subtle">{t('common.unavailable')}</Badge>
+      </Surface>
+    )
+  }
 
   return (
-    <Surface variant="tile" className="p-card flex flex-col justify-between gap-5">
-      <div className="space-y-3">
-        <div className="flex size-10 items-center justify-center rounded-control border border-rule bg-surface-subtle text-accent">
-          <Icon name={channel.icon} size="md" />
-        </div>
-        <Text as="h2" variant="card-title">
-          {t(channel.labelKey)}
-        </Text>
-      </div>
-
-      {channel.href ? (
-        <ActionLink href={channel.href} variant="primary" className="w-full justify-between">
-          <span>{t(channel.labelKey)}</span>
-          <Icon name="arrow-up-right" size="xs" />
-        </ActionLink>
-      ) : (
-        <div className="pt-2">
-          <Badge variant="subtle">{t('common.unavailable')}</Badge>
-        </div>
-      )}
-    </Surface>
+    <a href={channel.href} target="_blank" rel="noopener noreferrer" className="block group">
+      <Surface variant="tile" interactive className="p-card flex items-center justify-between gap-4">
+        {lead}
+        <Icon
+          name="arrow-up-right"
+          size="md"
+          className="shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+        />
+      </Surface>
+    </a>
   )
 }
 

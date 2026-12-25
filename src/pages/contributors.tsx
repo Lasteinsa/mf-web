@@ -1,25 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { Icon, PageHeader, SectionHeader, Surface, Text } from '@/components/ui'
+import { Avatar, Icon, PageHeader, SectionHeader, Surface, Text } from '@/components/ui'
 import { getContributors, type Contributor } from '@/repositories/public-data'
 
 function ContributorCard({ contributor }: { contributor: Contributor }) {
   return (
     <Surface variant="tile" className="p-tile flex items-center gap-3.5">
-      <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-control border border-rule bg-surface-subtle">
-        {contributor.imageUrl ? (
-          <img
-            src={contributor.imageUrl}
-            alt={contributor.name}
-            className="h-full w-full object-cover"
-            loading="lazy"
-          />
-        ) : (
-          <Icon name="user" size="md" className="text-muted" />
-        )}
-      </div>
+      <Avatar src={contributor.imageUrl} alt={contributor.name} />
 
       <div className="min-w-0 space-y-0.5">
-        <div className="font-heading text-base font-bold uppercase tracking-tight text-ink truncate">
+        <div className="font-heading text-base font-semibold tracking-[-0.015em] text-ink truncate">
           {contributor.name}
         </div>
         <Text variant="meta" as="div" className="truncate">
@@ -65,7 +54,7 @@ export default function ContributorsPage() {
       <div className="space-y-4">
         <SectionHeader title={t('contributors.closed_testers')} />
         <Surface variant="tactile" className="p-card flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-tile border border-rule bg-surface-subtle text-accent">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-tile bg-canvas surface-base text-accent">
             <Icon name="users" size="lg" />
           </div>
           <div className="space-y-1">

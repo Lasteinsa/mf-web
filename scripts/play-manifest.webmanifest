@@ -1,0 +1,27 @@
+{
+  "id": "/play/",
+  "name": "Mellifluous Web",
+  "short_name": "Mellifluous",
+  "description": "Local music player, synced lyrics studio, and theme studio in your browser.",
+  "start_url": "/play/",
+  "scope": "/play/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0D0D12",
+  "theme_color": "#0D0D12",
+  "icons": [
+    {
+      "src": "/play/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/play/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

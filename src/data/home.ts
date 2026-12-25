@@ -7,6 +7,8 @@ export interface HeroActionItem {
   href: string | null
   icon: IconName
   primary: boolean
+  external?: boolean
+  reloadDocument?: boolean
 }
 
 export interface FeatureSpecItem {
@@ -32,6 +34,16 @@ export const HERO_ACTIONS: HeroActionItem[] = [
     href: EXTERNAL_LINKS.install,
     icon: 'download',
     primary: true,
+    external: true,
+  },
+  {
+    id: 'try-web',
+    labelKey: 'hero.try_in_web',
+    href: '/play/',
+    icon: 'play',
+    primary: false,
+    external: false,
+    reloadDocument: true,
   },
   {
     id: 'discord',
@@ -39,6 +51,7 @@ export const HERO_ACTIONS: HeroActionItem[] = [
     href: EXTERNAL_LINKS.discord,
     icon: 'chat',
     primary: false,
+    external: true,
   },
 ]
 

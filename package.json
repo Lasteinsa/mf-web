@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:play": "bash scripts/build-play.sh",
     "deploy": "bun run build && wrangler deploy",
+    "deploy:all": "bun run build:play && bun run deploy",
     "lint": "oxlint",
     "preview": "vite preview"
   },

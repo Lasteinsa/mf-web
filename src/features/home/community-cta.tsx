@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Badge, Icon, Surface, Text } from '@/components/ui'
+import { Icon, Surface, Text } from '@/components/ui'
 import { COMMUNITY_CARDS, type CommunityCardSpec } from '@/data/home'
 
 function CommunityCard({ card }: { card: CommunityCardSpec }) {
@@ -10,7 +10,7 @@ function CommunityCard({ card }: { card: CommunityCardSpec }) {
     <Link to={card.to} className="block group">
       <Surface variant="tactile" interactive className="h-full p-card flex flex-col justify-between gap-6">
         <div className="space-y-3">
-          <div className="flex size-10 items-center justify-center rounded-tile bg-canvas text-accent">
+          <div className="flex size-10 items-center justify-center rounded-tile bg-canvas surface-base text-accent">
             <Icon name={card.icon} size="md" />
           </div>
           <Text as="h3" variant="card-title">
@@ -19,8 +19,10 @@ function CommunityCard({ card }: { card: CommunityCardSpec }) {
           <Text variant="body">{t(card.descKey)}</Text>
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-rule">
-          <Badge variant="ink">{t(card.buttonKey)}</Badge>
+        <div className="flex items-center justify-between pt-3 border-t border-rule/60">
+          <span className="font-sans text-sm font-medium text-ink group-hover:text-accent transition-colors">
+            {t(card.buttonKey)}
+          </span>
           <Icon
             name="arrow-right"
             size="sm"
